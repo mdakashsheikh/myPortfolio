@@ -1,5 +1,5 @@
 import type { IconType } from "react-icons";
-import { FaPlaneDeparture, FaTrain, FaUserMd, FaUsers } from "react-icons/fa";
+import { FaHandSparkles, FaPlaneDeparture, FaTrain, FaUserMd } from "react-icons/fa";
 
 export interface Experience {
   year: string;
@@ -101,6 +101,42 @@ export const EXPERIENCES: Experience[] = [
 
 export const PROJECTS: Project[] = [
   {
+    title: "CleanBattle - Cleaning Service Platform",
+    icon: FaHandSparkles,
+    description:
+      "A full stack platform for a Dhaka cleaning service that handles water tanks, pipelines, sofas, carpets, and whole homes. Customers request a price on the bilingual website, and the office manages customers, teams, and payments from an admin panel.",
+    features: [
+      {
+        title: "Bilingual Website",
+        description:
+          "Bangla and English pages with a price request form, a before and after tank comparison slider, and localized SEO metadata.",
+      },
+      {
+        title: "Customer & Follow-up Management",
+        description:
+          "Website requests go straight into the customer list with a notification. Managers track follow-up dates, priority, and feedback for each customer.",
+      },
+      {
+        title: "Team Scheduling",
+        description:
+          "Assign cleaning teams to customers by day, with the customer's status updated when a team is sent and when the work is done.",
+      },
+      {
+        title: "Payments & Invoices",
+        description:
+          "Record bKash, Nagad, Rocket, bank, and cash payments, track cash still held by workers, and send invoices by WhatsApp or as a PDF.",
+      },
+      {
+        title: "Dashboard",
+        description:
+          "Shows revenue, outstanding cash, due and late follow-ups, and the schedule for the next 7 days.",
+      },
+    ],
+    technologies: ["Next.js", "React.js", "TypeScript", "Tailwind CSS", "PrimeReact", "Nest.js", "Prisma", "PostgreSQL", "JWT", "Cloudflare Workers"],
+    github: "https://github.com/mdakashsheikh/cleanBattle",
+    liveDemo: "https://cleanbattle.nmakashsheikh.workers.dev",
+  },
+  {
     title: "Tour & Travels - Explore Bangladesh",
     icon: FaPlaneDeparture,
     description:
@@ -201,27 +237,6 @@ export const PROJECTS: Project[] = [
     ],
     technologies: ["React.js", "PrimeReact", "Node.js", "Express.js", "MongoDB"],
     github: "https://github.com/mdakashsheikh/appointment-v3",
-  },
-  {
-    title: "CRM Project",
-    icon: FaUsers,
-    period: "Oct, 2023 - Jan, 2024",
-    description:
-      "A customer relationship management system that brings customer data together so teams can understand and serve customers better.",
-    features: [
-      {
-        title: "Improved Customer Understanding",
-        description:
-          "Consolidates customer data so teams understand customer needs, preferences, and behaviors, and can tailor services and products to meet expectations.",
-      },
-      {
-        title: "Customer Service Excellence",
-        description:
-          "Gives service teams quick access to customer information for handling inquiries, complaints, and requests, leading to faster resolution and higher satisfaction.",
-      },
-    ],
-    technologies: ["React.js", "Node.js", "Express.js", "MongoDB"],
-    github: "https://github.com/mdakashsheikh/cleanBattle",
   },
 ];
 
