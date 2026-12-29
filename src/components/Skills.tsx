@@ -1,3 +1,5 @@
+"use client"
+
 import type { IconType } from "react-icons"
 import { FaCode, FaLayerGroup, FaDatabase, FaPalette, FaCodeBranch, FaBrain } from "react-icons/fa"
 import { motion } from "framer-motion"
@@ -24,7 +26,7 @@ const Skills = () => {
                     const Icon = CATEGORY_ICONS[i % CATEGORY_ICONS.length]
                     return (
                         <motion.div key={group.category} variants={fadeIn("up")}>
-                            <TiltCard max={8} className="h-full">
+                            <TiltCard glow max={8} className="h-full">
                                 <motion.div
                                     whileHover={{ borderColor: "rgba(168,85,247,0.6)", boxShadow: "0 0 30px rgba(168,85,247,0.25)" }}
                                     className="h-full rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 backdrop-blur"
@@ -32,7 +34,7 @@ const Skills = () => {
                                     <div className="mb-4 flex items-center gap-3">
                                         <motion.span
                                             whileHover={{ rotate: 360 }}
-                                            transition={{ duration: 0.6 }}
+                                            transition={{ duration: 1.2, ease: "easeInOut" }}
                                             className="rounded-xl bg-gradient-to-br from-pink-500/30 to-purple-600/30 p-3 text-xl text-purple-300"
                                         >
                                             <Icon />

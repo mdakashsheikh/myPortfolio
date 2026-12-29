@@ -1,6 +1,9 @@
+"use client"
+
 import { CONTACT } from "../constants"
 import { motion } from "framer-motion"
 import { FaMapMarkerAlt, FaPhoneAlt, FaEnvelope, FaLinkedin, FaGithub } from "react-icons/fa"
+import Magnetic from "./animations/Magnetic"
 import SectionHeading from "./animations/SectionHeading"
 import { fadeIn, staggerContainer, viewport } from "../utils/motion"
 
@@ -18,7 +21,7 @@ const Contact = () => {
                 <motion.p variants={fadeIn("up")} className="my-4 flex items-center gap-2">
                     <motion.span
                         animate={{ y: [0, -4, 0] }}
-                        transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
+                        transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                         className="text-pink-400"
                     >
                         <FaMapMarkerAlt />
@@ -27,8 +30,8 @@ const Contact = () => {
                 </motion.p>
                 <motion.p variants={fadeIn("up")} className="my-4 flex items-center gap-2">
                     <motion.span
-                        animate={{ rotate: [0, -15, 15, -15, 0] }}
-                        transition={{ duration: 0.8, repeat: Infinity, repeatDelay: 2 }}
+                        animate={{ rotate: [0, -8, 8, -8, 0] }}
+                        transition={{ duration: 1.4, repeat: Infinity, repeatDelay: 4 }}
                         className="text-purple-400"
                     >
                         <FaPhoneAlt />
@@ -55,18 +58,19 @@ const Contact = () => {
                         { href: CONTACT.linkedin, icon: FaLinkedin, label: "LinkedIn" },
                         { href: CONTACT.github, icon: FaGithub, label: "GitHub" },
                     ].map(({ href, icon: Icon, label }) => (
-                        <motion.a
-                            key={label}
-                            href={href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            whileHover={{ scale: 1.08, y: -3, boxShadow: "0 0 25px rgba(168,85,247,0.45)" }}
-                            whileTap={{ scale: 0.95 }}
-                            className="flex items-center gap-2 rounded-full border border-neutral-700 px-5 py-2 text-sm"
-                        >
-                            <Icon className="text-lg" />
-                            {label}
-                        </motion.a>
+                        <Magnetic key={label}>
+                            <motion.a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                whileHover={{ scale: 1.08, y: -3, boxShadow: "0 0 25px rgba(168,85,247,0.45)" }}
+                                whileTap={{ scale: 0.95 }}
+                                className="flex items-center gap-2 rounded-full border border-neutral-700 px-5 py-2 text-sm"
+                            >
+                                <Icon className="text-lg" />
+                                {label}
+                            </motion.a>
+                        </Magnetic>
                     ))}
                 </motion.div>
             </motion.div>

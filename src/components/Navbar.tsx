@@ -1,8 +1,11 @@
+"use client"
+
+import Image from "next/image"
 import logo from "../assets/akashL.webp"
 import { FaLinkedin, FaGithub, FaMediumM } from "react-icons/fa"
 import { FaXTwitter } from "react-icons/fa6"
 import { motion } from "framer-motion"
-import { popIn, staggerContainer } from "../utils/motion"
+import { EASE_OUT, popIn, staggerContainer } from "../utils/motion"
 
 const socials = [
     { href: "https://www.linkedin.com/in/nmakash/", icon: FaLinkedin, label: "LinkedIn" },
@@ -14,19 +17,19 @@ const socials = [
 const Navbar = () => {
     return (
         <motion.nav
-            initial={{ y: -80, opacity: 0 }}
+            initial={{ y: -30, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 120, damping: 14 }}
+            transition={{ duration: 1.2, ease: EASE_OUT }}
             className="mb-20 flex items-center justify-between py-6"
         >
             <motion.div
                 className="flex flex-shrink-0 items-center"
-                initial={{ rotate: -180, scale: 0 }}
+                initial={{ rotate: -30, scale: 0.7 }}
                 animate={{ rotate: 0, scale: 1 }}
-                transition={{ type: "spring", stiffness: 160, damping: 12, delay: 0.2 }}
-                whileHover={{ rotate: 360, scale: 1.1, transition: { duration: 0.8 } }}
+                transition={{ duration: 1.3, delay: 0.2, ease: EASE_OUT }}
+                whileHover={{ rotate: 360, scale: 1.1, transition: { duration: 1.4, ease: "easeInOut" } }}
             >
-                <img src={logo} alt="Akash Sheikh logo" width={80} height={80} className="mx-2 h-20 w-20"/>
+                <Image src={logo} alt="Akash Sheikh logo" width={80} height={80} className="mx-2 h-20 w-20"/>
             </motion.div>
 
             <motion.div
@@ -39,7 +42,7 @@ const Navbar = () => {
                     <motion.a
                         key={label}
                         variants={popIn()}
-                        whileHover={{ scale: 1.35, rotate: 8, color: "#c084fc" }}
+                        whileHover={{ scale: 1.2, color: "#c084fc" }}
                         whileTap={{ scale: 0.9 }}
                         target="_blank"
                         rel="noopener noreferrer"

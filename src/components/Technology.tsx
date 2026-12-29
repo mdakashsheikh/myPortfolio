@@ -1,3 +1,5 @@
+"use client";
+
 import type { IconType } from "react-icons";
 import { RiReactjsLine, RiNextjsFill } from "react-icons/ri";
 import {
@@ -14,7 +16,7 @@ interface Tech {
     icon: IconType;
     className: string;
     glow: string;
-    /** Seconds for one float cycle. */
+    /** Relative float speed in seconds; varied so icons drift out of sync. */
     duration: number;
 }
 
@@ -51,18 +53,18 @@ const Technology = () => {
                     // Outer element pops in on scroll; inner element floats forever.
                     <motion.div key={name} variants={popIn()} className="group relative">
                         <motion.div
-                            animate={{ y: [10, -10] }}
-                            transition={{ duration, ease: "linear", repeat: Infinity, repeatType: "reverse" }}
+                            animate={{ y: [6, -6] }}
+                            transition={{ duration: duration + 2, ease: "easeInOut", repeat: Infinity, repeatType: "reverse" }}
                         >
                             <motion.div
                                 whileHover={{
-                                    scale: 1.2,
-                                    rotate: [0, -10, 10, 0],
+                                    scale: 1.1,
+                                    rotate: [0, -4, 4, 0],
                                     borderColor: glow,
                                     boxShadow: `0 0 30px ${glow}`,
                                 }}
                                 whileTap={{ scale: 0.9 }}
-                                transition={{ duration: 0.4 }}
+                                transition={{ duration: 0.8, ease: "easeInOut" }}
                                 className="rounded-2xl border-4 border-neutral-800 p-4"
                             >
                                 <Icon className={`text-7xl ${className}`} />

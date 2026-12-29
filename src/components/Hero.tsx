@@ -1,28 +1,41 @@
+"use client"
+
+import { useRef } from "react"
 import { HERO_CONTENT } from "../constants"
+import Image from "next/image"
 import profilePic from "../assets/akashProfile.webp"
-import { motion, type Variants } from "framer-motion"
+import { motion, useReducedMotion, useScroll, useTransform, type Variants } from "framer-motion"
+import Magnetic from "./animations/Magnetic"
 import RotatingText from "./animations/RotatingText"
 import TiltCard from "./animations/TiltCard"
-import { fadeIn } from "../utils/motion"
+import { EASE_OUT, fadeIn } from "../utils/motion"
 
 const NAME = "Akash Sheikh"
 const ROLES = ["Software Engineer", "Full Stack Developer", "React Developer", "Problem Solver"]
 
 const nameContainer: Variants = {
     hidden: {},
-    visible: { transition: { staggerChildren: 0.06 } },
+    visible: { transition: { staggerChildren: 0.08 } },
 }
 
 const nameLetter: Variants = {
-    hidden: { opacity: 0, y: 80, rotate: 12 },
-    visible: { opacity: 1, y: 0, rotate: 0, transition: { type: "spring", damping: 12, stiffness: 180 } },
+    hidden: { opacity: 0, y: 40, rotate: 4 },
+    visible: { opacity: 1, y: 0, rotate: 0, transition: { duration: 1.2, ease: EASE_OUT } },
 }
 
 const Hero = () => {
+    const ref = useRef<HTMLElement>(null)
+    const reduceMotion = useReducedMotion()
+    const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] })
+    // Leaving the hero: text drifts up and fades while the photo recedes.
+    const textY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -80])
+    const textOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.1])
+    const photoScale = useTransform(scrollYProgress, [0, 1], [1, reduceMotion ? 1 : 0.88])
+
     return (
-        <section id="home" aria-label="Introduction" className="border-b border-neutral-900 pb-4 lg:mb-35">
+        <section ref={ref} id="home" aria-label="Introduction" className="border-b border-neutral-900 pb-4 lg:mb-35">
             <div className="flex flex-wrap ">
-                <div className="w-full mb-10 lg:w-1/2 ">
+                <motion.div style={{ y: textY, opacity: textOpacity }} className="w-full mb-10 lg:w-1/2 ">
                     <div className="flex flex-col items-center lg:items-start">
                         <motion.h1
                             variants={nameContainer}
@@ -36,7 +49,7 @@ const Hero = () => {
                                     key={i}
                                     aria-hidden
                                     variants={nameLetter}
-                                    whileHover={{ y: -12, color: "#c084fc", transition: { duration: 0.2 } }}
+                                    whileHover={{ y: -8, color: "#c084fc", transition: { duration: 0.4 } }}
                                     className="inline-block"
                                 >
                                     {char === " " ? "\u00A0" : char}
@@ -66,51 +79,54 @@ const Hero = () => {
                         </motion.p>
                     </div>
 
-                    <motion.a
-                        href="https://drive.google.com/file/d/1y5_NDTbj0toOL9YQsi38jWQ_OjnFkq5M/view?usp=sharing"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="View Akash Sheikh's CV"
-                        variants={fadeIn("up", 1.4)}
-                        initial="hidden"
-                        animate="visible"
-                        whileHover={{ scale: 1.08, boxShadow: "0 0 25px rgba(59,130,246,0.7)" }}
-                        whileTap={{ scale: 0.95 }}
-                        className="relative inline-block overflow-hidden rounded-full bg-blue-500 px-8 py-2 text-white"
-                    >
-                        <span className="relative z-10">CV</span>
-                        {/* Shine sweep across the button */}
-                        <motion.span
-                            className="absolute inset-y-0 -left-full w-1/2 skew-x-12 bg-gradient-to-r from-transparent via-white/50 to-transparent"
-                            animate={{ left: ["-100%", "200%"] }}
-                            transition={{ duration: 1.6, repeat: Infinity, repeatDelay: 1.5, ease: "easeInOut" }}
-                        />
-                    </motion.a>
-                </div>
+                    <Magnetic>
+                        <motion.a
+                            href="https://drive.google.com/file/d/1y5_NDTbj0toOL9YQsi38jWQ_OjnFkq5M/view?usp=sharing"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="View Akash Sheikh's CV"
+                            variants={fadeIn("up", 1.4)}
+                            initial="hidden"
+                            animate="visible"
+                            whileHover={{ scale: 1.08, boxShadow: "0 0 25px rgba(59,130,246,0.7)" }}
+                            whileTap={{ scale: 0.95 }}
+                            className="relative inline-block overflow-hidden rounded-full bg-blue-500 px-8 py-2 text-white"
+                        >
+                            <span className="relative z-10">CV</span>
+                            {/* Shine sweep across the button */}
+                            <motion.span
+                                className="absolute inset-y-0 -left-full w-1/2 skew-x-12 bg-gradient-to-r from-transparent via-white/50 to-transparent"
+                                animate={{ left: ["-100%", "200%"] }}
+                                transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 4, ease: "easeInOut" }}
+                            />
+                        </motion.a>
+                    </Magnetic>
+                </motion.div>
 
-                <div className="w-full lg:w-1/2 lg:p-8">
+                <motion.div style={{ scale: photoScale }} className="w-full lg:w-1/2 lg:p-8">
                     <div className="flex justify-center ">
                         <motion.div
-                            initial={{ x: 100, opacity: 0, scale: 0.8 }}
-                            animate={{ x: 0, opacity: 1, scale: 1 }}
-                            transition={{ type: "spring", duration: 1.2, delay: 1.2, bounce: 0.3 }}
+                            // Wipes upward; the negative end inset leaves room for the glow.
+                            initial={{ opacity: 0, scale: 0.94, clipPath: "inset(100% 0% 0% 0%)" }}
+                            animate={{ opacity: 1, scale: 1, clipPath: "inset(-20% -20% -20% -20%)" }}
+                            transition={{ duration: 1.6, delay: 0.6, ease: EASE_OUT }}
                         >
                             <motion.div
-                                animate={{ y: [0, -15, 0] }}
-                                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                                animate={{ y: [0, -10, 0] }}
+                                transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
                             >
                                 <TiltCard className="relative overflow-hidden rounded-2xl p-[3px] shadow-[0_0_40px_rgba(168,85,247,0.35)]">
                                     {/* Spinning gradient, clipped to a border around the photo */}
                                     <motion.div
                                         className="absolute inset-[-50%] bg-[conic-gradient(from_0deg,#f472b6,#a855f7,#22d3ee,#f472b6)]"
                                         animate={{ rotate: 360 }}
-                                        transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+                                        transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
                                     />
-                                    <img
+                                    <Image
                                         src={profilePic}
                                         alt="Akash Sheikh, Software Engineer and Full Stack Developer"
-                                        width={450}
-                                        height={523}
+                                        sizes="(max-width: 514px) calc(100vw - 64px), 450px"
+                                        loading="eager"
                                         fetchPriority="high"
                                         className="relative block h-auto w-[450px] rounded-2xl"
                                     />
@@ -118,7 +134,7 @@ const Hero = () => {
                             </motion.div>
                         </motion.div>
                     </div>
-                </div>
+                </motion.div>
             </div>
         </section>
     )

@@ -1,3 +1,5 @@
+"use client"
+
 import { useRef } from "react"
 import { FaMapMarkerAlt } from "react-icons/fa"
 import { EXPERIENCES } from "../constants"
@@ -9,7 +11,7 @@ const Experience = () => {
     const listRef = useRef<HTMLDivElement>(null)
     const { scrollYProgress } = useScroll({ target: listRef, offset: ["start center", "end center"] })
     // Timeline line draws itself as the list scrolls past the middle of the screen.
-    const lineScale = useSpring(scrollYProgress, { stiffness: 100, damping: 25 })
+    const lineScale = useSpring(scrollYProgress, { stiffness: 60, damping: 25 })
 
     return (
         <section id="experience" aria-label="Experience" className="border-b border-neutral-900 pb-4">
@@ -37,12 +39,12 @@ const Experience = () => {
                             <motion.span
                                 className="absolute inset-0 rounded-full bg-purple-500"
                                 animate={{ scale: [1, 2.2], opacity: [0.6, 0] }}
-                                transition={{ duration: 1.8, repeat: Infinity, ease: "easeOut" }}
+                                transition={{ duration: 3.2, repeat: Infinity, ease: "easeOut" }}
                             />
                         </motion.span>
 
                         <motion.div
-                            variants={fadeIn("right", 0, 1, 100)}
+                            variants={fadeIn("right", 0, 1.3, 50)}
                             initial="hidden"
                             whileInView="visible"
                             viewport={viewport}
@@ -55,7 +57,7 @@ const Experience = () => {
                             </p>
                         </motion.div>
                         <motion.div
-                            variants={fadeIn("left", 0.15, 1, 100)}
+                            variants={fadeIn("left", 0.2, 1.3, 50)}
                             initial="hidden"
                             whileInView="visible"
                             viewport={viewport}

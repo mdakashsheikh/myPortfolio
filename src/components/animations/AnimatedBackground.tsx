@@ -1,10 +1,13 @@
+"use client";
+
 import { useEffect } from "react";
 import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import ParticleField from "./ParticleField";
 
 const blobs = [
-    { className: "left-[-10%] top-[10%] h-96 w-96 bg-purple-600/20", x: [0, 120, -60, 0], y: [0, 80, 140, 0], duration: 22 },
-    { className: "right-[-10%] top-[40%] h-[28rem] w-[28rem] bg-cyan-500/15", x: [0, -140, 40, 0], y: [0, -60, 100, 0], duration: 26 },
-    { className: "bottom-[-10%] left-[30%] h-80 w-80 bg-pink-500/15", x: [0, 80, -120, 0], y: [0, -120, -40, 0], duration: 18 },
+    { className: "left-[-10%] top-[10%] h-96 w-96 bg-purple-600/20", x: [0, 120, -60, 0], y: [0, 80, 140, 0], duration: 38 },
+    { className: "right-[-10%] top-[40%] h-[28rem] w-[28rem] bg-cyan-500/15", x: [0, -140, 40, 0], y: [0, -60, 100, 0], duration: 44 },
+    { className: "bottom-[-10%] left-[30%] h-80 w-80 bg-pink-500/15", x: [0, 80, -120, 0], y: [0, -120, -40, 0], duration: 32 },
 ];
 
 /**
@@ -38,6 +41,7 @@ const AnimatedBackground = () => {
                     transition={{ duration: blob.duration, repeat: Infinity, ease: "easeInOut" }}
                 />
             ))}
+            <ParticleField />
             <motion.div className="absolute inset-0" style={{ background: spotlight }} />
         </div>
     );

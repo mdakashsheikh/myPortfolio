@@ -1,23 +1,23 @@
+"use client"
+
 import { useEffect, useRef, useState } from "react"
+import Image from "next/image"
 import railwayPhoto from "../assets/akash-railway.webp"
 import gardenPhoto from "../assets/akash-garden.webp"
 import { ABOUT_TEXT } from "../constants"
-import { AnimatePresence, motion, useScroll, useTransform, type Variants } from "framer-motion"
+import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion"
 import SectionHeading from "./animations/SectionHeading"
 import TiltCard from "./animations/TiltCard"
-import { fadeIn, staggerContainer, viewport } from "../utils/motion"
-
-// Inline spans can't be transformed, so sentences fade and un-blur only.
-const sentenceReveal: Variants = {
-    hidden: { opacity: 0, filter: "blur(6px)" },
-    visible: { opacity: 1, filter: "blur(0px)", transition: { duration: 0.8 } },
-}
+import ScrollRevealText from "./animations/ScrollRevealText"
+import { fadeIn, viewport } from "../utils/motion"
 
 const PHOTOS = [
     { src: railwayPhoto, alt: "Akash Sheikh standing on a railway track in Dhaka" },
     { src: gardenPhoto, alt: "Akash Sheikh standing under a mango tree" },
 ]
-const SLIDE_MS = 4500
+const SLIDE_MS = 6500
+
+const MotionImage = motion.create(Image)
 
 /** Crossfades between photos every few seconds. Pauses on hover; dots switch manually. */
 const PhotoSlideshow = () => {
@@ -35,22 +35,19 @@ const PhotoSlideshow = () => {
             onHoverStart={() => setPaused(true)}
             onHoverEnd={() => setPaused(false)}
             whileHover={{ scale: 1.03, boxShadow: "0 0 40px rgba(168,85,247,0.45)" }}
-            transition={{ type: "spring", stiffness: 200 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
             className="relative h-96 w-72 overflow-hidden rounded-2xl border border-neutral-800 sm:h-[28rem] sm:w-[21rem]"
         >
             <AnimatePresence initial={false}>
-                <motion.img
-                    key={PHOTOS[index].src}
+                <MotionImage
+                    key={PHOTOS[index].alt}
                     src={PHOTOS[index].src}
                     alt={PHOTOS[index].alt}
-                    width={900}
-                    height={1200}
-                    loading="lazy"
-                    decoding="async"
-                    initial={{ opacity: 0, scale: 1.12 }}
+                    sizes="(min-width: 640px) 336px, 288px"
+                    initial={{ opacity: 0, scale: 1.06 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    transition={{ opacity: { duration: 0.9 }, scale: { duration: SLIDE_MS / 1000 + 1, ease: "easeOut" } }}
+                    transition={{ opacity: { duration: 1.6, ease: "easeInOut" }, scale: { duration: SLIDE_MS / 1000 + 1, ease: "easeOut" } }}
                     className="absolute inset-0 h-full w-full object-cover"
                 />
             </AnimatePresence>
@@ -61,7 +58,7 @@ const PhotoSlideshow = () => {
             <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
                 {PHOTOS.map((photo, i) => (
                     <button
-                        key={photo.src}
+                        key={photo.alt}
                         type="button"
                         onClick={() => setIndex(i)}
                         aria-label={`Show photo ${i + 1}`}
@@ -92,16 +89,13 @@ const About = () => {
     // Image drifts slower than the page for a parallax effect.
     const imageY = useTransform(scrollYProgress, [0, 1], [60, -60])
 
-    // Reveal the paragraph sentence by sentence.
-    const sentences = ABOUT_TEXT.match(/[^.]+\.?/g) ?? [ABOUT_TEXT]
-
     return (
         <section ref={ref} id="about" aria-label="About me" className="border-b border-neutral-900 pb-4">
             <SectionHeading title="About" highlight="Me" />
 
             <div className="flex flex-wrap">
                 <motion.div
-                    variants={fadeIn("right", 0, 1, 100)}
+                    variants={fadeIn("right", 0, 1.3, 50)}
                     initial="hidden"
                     whileInView="visible"
                     viewport={viewport}
@@ -113,23 +107,11 @@ const About = () => {
                         </TiltCard>
                     </motion.div>
                 </motion.div>
-                <motion.div
-                    variants={staggerContainer(0.15, 0.2)}
-                    initial="hidden"
-                    whileInView="visible"
-                    viewport={viewport}
-                    className="w-full lg:w-1/2"
-                >
+                <div className="w-full lg:w-1/2">
                     <div className="flex justify-center lg:justify-start">
-                        <p className="my-2 max-w-xl py-6">
-                            {sentences.map((sentence, i) => (
-                                <motion.span key={i} variants={sentenceReveal}>
-                                    {sentence}
-                                </motion.span>
-                            ))}
-                        </p>
+                        <ScrollRevealText text={ABOUT_TEXT} className="my-2 max-w-xl py-6" />
                     </div>
-                </motion.div>
+                </div>
             </div>
         </section>
     )

@@ -1,9 +1,11 @@
+"use client";
+
 import { FaGithub, FaExternalLinkAlt, FaCheckCircle, FaCalendarAlt } from "react-icons/fa";
 import { motion } from "framer-motion";
 import { PROJECTS, type Project } from "../constants";
 import SectionHeading from "./animations/SectionHeading";
 import TiltCard from "./animations/TiltCard";
-import { fadeIn, popIn, staggerContainer, viewport } from "../utils/motion";
+import { EASE_OUT, fadeIn, popIn, staggerContainer, viewport } from "../utils/motion";
 
 const COVER_GRADIENTS = [
     "from-amber-500/40 via-orange-600/30 to-rose-700/40",
@@ -19,7 +21,7 @@ const ProjectCover = ({ project, index }: { project: Project; index: number }) =
             <div className="group relative overflow-hidden rounded-2xl">
                 <motion.img
                     whileHover={{ scale: 1.1 }}
-                    transition={{ duration: 0.5 }}
+                    transition={{ duration: 0.9, ease: "easeOut" }}
                     src={project.image}
                     alt={`${project.title} screenshot`}
                     loading="lazy"
@@ -43,12 +45,12 @@ const ProjectCover = ({ project, index }: { project: Project; index: number }) =
                     className="absolute rounded-full border border-white/10"
                     style={{ width: `${(ring + 1) * 30}%`, aspectRatio: "1" }}
                     animate={{ rotate: ring % 2 === 0 ? 360 : -360, scale: [1, 1.08, 1] }}
-                    transition={{ duration: 12 + ring * 4, repeat: Infinity, ease: "linear" }}
+                    transition={{ duration: 30 + ring * 8, repeat: Infinity, ease: "linear" }}
                 />
             ))}
             <motion.div
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                animate={{ y: [0, -8, 0] }}
+                transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                 whileHover={{ scale: 1.2, rotate: 10 }}
                 aria-hidden
                 className="relative text-7xl text-white/90 drop-shadow-[0_0_20px_rgba(255,255,255,0.4)]"
@@ -74,14 +76,14 @@ const Projects = () => {
                         >
                             {/* Cover flips in, tilts on hover */}
                             <motion.div
-                                initial={{ opacity: 0, x: reversed ? 100 : -100, rotateY: reversed ? 60 : -60 }}
+                                initial={{ opacity: 0, x: reversed ? 50 : -50, rotateY: reversed ? 20 : -20 }}
                                 whileInView={{ opacity: 1, x: 0, rotateY: 0 }}
-                                transition={{ type: "spring", duration: 1, bounce: 0.3 }}
+                                transition={{ duration: 1.4, ease: EASE_OUT }}
                                 viewport={viewport}
                                 style={{ transformPerspective: 900 }}
                                 className="w-full lg:sticky lg:top-24 lg:w-5/12"
                             >
-                                <TiltCard max={12}>
+                                <TiltCard glow max={12}>
                                     <ProjectCover project={project} index={index} />
                                 </TiltCard>
                             </motion.div>
@@ -96,7 +98,7 @@ const Projects = () => {
                             >
                                 {project.period && (
                                     <motion.p
-                                        variants={fadeIn(reversed ? "right" : "left", 0, 0.8, 80)}
+                                        variants={fadeIn(reversed ? "right" : "left", 0, 1.2, 50)}
                                         className="mb-2 flex items-center gap-2 text-sm text-neutral-400"
                                     >
                                         <FaCalendarAlt className="text-cyan-400" />
@@ -104,13 +106,13 @@ const Projects = () => {
                                     </motion.p>
                                 )}
                                 <motion.h3
-                                    variants={fadeIn(reversed ? "right" : "left", 0, 0.8, 80)}
+                                    variants={fadeIn(reversed ? "right" : "left", 0, 1.2, 50)}
                                     className="mb-3 text-2xl font-semibold text-neutral-100"
                                 >
                                     {project.title}
                                 </motion.h3>
                                 <motion.p
-                                    variants={fadeIn(reversed ? "right" : "left", 0, 0.8, 80)}
+                                    variants={fadeIn(reversed ? "right" : "left", 0, 1.2, 50)}
                                     className="mb-6 text-neutral-400"
                                 >
                                     {project.description}
@@ -120,7 +122,7 @@ const Projects = () => {
                                     {project.features.map((feature) => (
                                         <motion.li
                                             key={feature.title}
-                                            variants={fadeIn("up", 0, 0.7, 30)}
+                                            variants={fadeIn("up", 0, 1.1, 24)}
                                             whileHover={{ x: 6 }}
                                             className="flex gap-3 rounded-xl border border-transparent p-2 transition-colors hover:border-neutral-800 hover:bg-neutral-900/40"
                                         >
