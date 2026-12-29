@@ -1,4 +1,4 @@
-export const SITE_URL = "https://my-portfolio-iota-two-84.vercel.app";
+export const SITE_URL = "https://akash-sheikh.vercel.app";
 export const SITE_NAME = "Akash Sheikh Portfolio";
 export const SITE_TITLE = "Akash Sheikh | Software Engineer & Full Stack Developer";
 export const SITE_DESCRIPTION =
