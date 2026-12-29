@@ -38,21 +38,21 @@ const Hero = () => {
                 <motion.div style={{ y: textY, opacity: textOpacity }} className="w-full mb-10 lg:w-1/2 ">
                     <div className="flex flex-col items-center lg:items-start">
                         <motion.h1
+                            aria-label={NAME}
                             variants={nameContainer}
                             initial="hidden"
                             animate="visible"
                             className="pb-16 text-6xl font-thin tracking-tight lg:mt-16 lg:text-8xl"
                         >
-                            <span className="sr-only">{NAME}</span>
                             {NAME.split("").map((char, i) => (
                                 <motion.span
                                     key={i}
                                     aria-hidden
                                     variants={nameLetter}
                                     whileHover={{ y: -8, color: "#c084fc", transition: { duration: 0.4 } }}
-                                    className="inline-block"
+                                    className="inline-block whitespace-pre"
                                 >
-                                    {char === " " ? "\u00A0" : char}
+                                    {char}
                                 </motion.span>
                             ))}
                         </motion.h1>
