@@ -15,6 +15,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Akash Sheikh" }],
   robots: { index: true, follow: true, "max-image-preview": "large" },
   alternates: { canonical: "/" },
+  // Google Search Console ownership; removing this un-verifies the site.
+  verification: { google: "f7XzXE_HcI3r7DX-o1S7EjRmYwrrk6Pi0Z4D_8o53_Y" },
   manifest: "/site.webmanifest",
   icons: {
     icon: [
