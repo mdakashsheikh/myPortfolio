@@ -61,7 +61,7 @@ export interface Contact {
   github: string;
 }
 
-export const HERO_CONTENT: string = `I am a passionate full stack developer with a knack for crafting robust and scalable web applications. With 3 years of hands-on experience, I have honed my skills in front-end technologies like React and Next.js, as well as back-end technologies like Node.js, Express.js, MySQL, PostgreSQL, and MongoDB. My goal is to leverage my expertise to create innovative solutions that drive business growth and deliver exceptional user experiences.`;
+export const HERO_CONTENT: string = `I am Akash Sheikh, a passionate full stack developer with a knack for crafting robust and scalable web applications. With 3 years of hands-on experience, I have honed my skills in front-end technologies like React and Next.js, as well as back-end technologies like Node.js, Express.js, MySQL, PostgreSQL, and MongoDB. My goal is to leverage my expertise to create innovative solutions that drive business growth and deliver exceptional user experiences.`;
 
 export const ABOUT_TEXT: string = `I am currently working at a reputed software company as a Full Stack Software Engineer. I have experience with JavaScript, TypeScript, ERB, Ruby on Rails, Node.js, React.js, Next.js, Nest.js, Express.js, Redux, Docker, Redis, Git, GitHub, GitLab, HTML, CSS, Bootstrap, Tailwind CSS, MySQL, MongoDB, and PostgreSQL. I have a B.Sc. in Computer Science and Engineering from the University of Information Technology and Sciences, and a strong foundation in data structures, algorithms, and OOP, sharpened by solving 200+ problems on Codeforces and LeetCode. I thrive in collaborative environments and enjoy solving complex problems to deliver high-quality solutions.`;
 

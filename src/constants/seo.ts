@@ -11,9 +11,21 @@ export const JSON_LD = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "ProfilePage",
+      "@id": `${SITE_URL}/#profilepage`,
+      url: `${SITE_URL}/`,
+      name: SITE_TITLE,
+      inLanguage: "en",
+      isPartOf: { "@id": `${SITE_URL}/#website` },
+      mainEntity: { "@id": `${SITE_URL}/#person` },
+    },
+    {
       "@type": "Person",
       "@id": `${SITE_URL}/#person`,
       name: "Akash Sheikh",
+      givenName: "Akash",
+      familyName: "Sheikh",
+      alternateName: ["Md Akash Sheikh", "mdakashsheikh"],
       jobTitle: "Software Engineer",
       description:
         "Full Stack Software Engineer with experience in React, Next.js, Node.js, TypeScript and Ruby on Rails.",

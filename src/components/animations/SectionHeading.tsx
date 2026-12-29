@@ -25,8 +25,7 @@ const SectionHeading = ({ title, highlight }: SectionHeadingProps) => {
             transition={{ staggerChildren: 0.04 }}
             className="my-20 flex flex-col items-center"
         >
-            <h2 className="text-center text-4xl" style={{ perspective: 600 }}>
-                <span className="sr-only">{words.join(" ")}</span>
+            <h2 aria-label={words.join(" ")} className="text-center text-4xl" style={{ perspective: 600 }}>
                 {words.map((word, w) => (
                     <span key={w} aria-hidden className={w === 1 ? "text-neutral-500" : undefined}>
                         {w > 0 && " "}
