@@ -1,5 +1,7 @@
+"use client";
+
 import { motion, type Variants } from "framer-motion";
-import { viewport } from "../../utils/motion";
+import { EASE_OUT, viewport } from "../../utils/motion";
 
 interface SectionHeadingProps {
     title: string;
@@ -7,8 +9,8 @@ interface SectionHeadingProps {
 }
 
 const letter: Variants = {
-    hidden: { opacity: 0, y: 40, rotateX: -90 },
-    visible: { opacity: 1, y: 0, rotateX: 0, transition: { type: "spring", damping: 12, stiffness: 200 } },
+    hidden: { opacity: 0, y: 24, rotateX: -45 },
+    visible: { opacity: 1, y: 0, rotateX: 0, transition: { duration: 1, ease: EASE_OUT } },
 };
 
 /** Section title that reveals letter by letter, with an underline that draws in. */
@@ -37,7 +39,7 @@ const SectionHeading = ({ title, highlight }: SectionHeadingProps) => {
                 ))}
             </h2>
             <motion.span
-                variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 0.8, delay: 0.3 } } }}
+                variants={{ hidden: { scaleX: 0 }, visible: { scaleX: 1, transition: { duration: 1.4, delay: 0.4, ease: EASE_OUT } } }}
                 className="mt-4 h-1 w-24 origin-center rounded-full bg-gradient-to-r from-pink-400 via-purple-500 to-cyan-400"
             />
         </motion.div>

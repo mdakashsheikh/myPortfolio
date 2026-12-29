@@ -1,3 +1,5 @@
+"use client"
+
 import type { IconType } from "react-icons"
 import { FaCode, FaMedal, FaExternalLinkAlt } from "react-icons/fa"
 import { SiCodeforces, SiLeetcode } from "react-icons/si"
@@ -24,16 +26,16 @@ const Achievements = () => {
                 {ACHIEVEMENTS.map((item, i) => {
                     const Icon = ACHIEVEMENT_ICONS[i % ACHIEVEMENT_ICONS.length]
                     return (
-                        <motion.div key={item.title} variants={fadeIn(i % 2 === 0 ? "right" : "left", 0, 1, 80)}>
-                            <TiltCard max={8} className="h-full">
+                        <motion.div key={item.title} variants={fadeIn(i % 2 === 0 ? "right" : "left", 0, 1.3, 50)}>
+                            <TiltCard glow max={8} className="h-full">
                                 <motion.div
                                     whileHover={{ borderColor: "rgba(250,204,21,0.5)", boxShadow: "0 0 35px rgba(250,204,21,0.2)" }}
                                     className="flex h-full flex-col rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 backdrop-blur"
                                 >
                                     <div className="mb-4 flex items-center justify-between">
                                         <motion.span
-                                            animate={{ scale: [1, 1.15, 1], rotate: [0, 8, -8, 0] }}
-                                            transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}
+                                            animate={{ scale: [1, 1.06, 1], rotate: [0, 4, -4, 0] }}
+                                            transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: i * 0.5 }}
                                             className="rounded-xl bg-gradient-to-br from-yellow-400/30 to-orange-500/30 p-3 text-2xl text-yellow-300"
                                         >
                                             <Icon />

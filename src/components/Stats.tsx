@@ -1,3 +1,5 @@
+"use client"
+
 import { useEffect, useRef, useState } from "react"
 import { animate, motion, useInView } from "framer-motion"
 import { STATS, type Stat } from "../constants"
@@ -12,7 +14,7 @@ const Counter = ({ value, suffix }: Pick<Stat, "value" | "suffix">) => {
     useEffect(() => {
         if (!inView) return
         const controls = animate(0, value, {
-            duration: 2,
+            duration: 3,
             ease: "easeOut",
             onUpdate: (v) => setDisplay(Math.round(v)),
         })
@@ -41,7 +43,7 @@ const Stats = () => {
                 <motion.div
                     key={stat.label}
                     variants={fadeIn("up")}
-                    whileHover={{ y: -8, scale: 1.04, boxShadow: "0 0 30px rgba(168,85,247,0.35)" }}
+                    whileHover={{ y: -5, scale: 1.02, boxShadow: "0 0 30px rgba(168,85,247,0.35)" }}
                     className="rounded-2xl border border-neutral-800 bg-neutral-900/40 p-6 text-center backdrop-blur"
                 >
                     <p className="bg-gradient-to-r from-pink-300 via-purple-400 to-cyan-300 bg-clip-text text-4xl font-bold text-transparent lg:text-5xl">

@@ -1,3 +1,5 @@
+"use client";
+
 import { motion, useScroll, useSpring } from "framer-motion";
 
 /** Gradient bar at the top of the page that fills as the user scrolls. */
